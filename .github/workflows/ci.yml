@@ -1,0 +1,41 @@
+# Checks every pull request before it is merged:
+#   - the generated files (React logos, tokens, CSS, preview page) match their sources
+#   - types, tests and the Storybook build all pass
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch: # also allow a manual run from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (also builds the library)
+        run: npm ci
+
+      - name: Generated files are up to date
+        run: npm run check:generated
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build Storybook
+        run: npm run build-storybook

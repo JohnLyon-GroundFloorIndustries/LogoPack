@@ -19,7 +19,7 @@ npm install github:JohnLyon-GroundFloorIndustries/LogoPack
 ## Use
 
 ```tsx
-import { Logo, LogoIcon, colors, fonts } from '@groundfloorindustries/logopack';
+import { Logo, LogoIcon, colors, fonts, typeScale, spacing } from '@groundfloorindustries/logopack';
 import '@groundfloorindustries/logopack/palette.css'; // optional: --gfi-* CSS variables
 
 <Logo height={48} />                                     // site header
@@ -33,7 +33,15 @@ import '@groundfloorindustries/logopack/palette.css'; // optional: --gfi-* CSS v
 - **`LogoIcon`**: `background` (`light` / `dark`), `simple`, `width` / `height`, `title`
 - **12 named components**, e.g. `LogoHorizontalOnLight`, `LogoIconSimpleOnDark`. See *Brand / All logos*.
 
-**Tokens**: `colors`, `colorTokens`, `cssVariables`, `fonts`, `googleFontsHref`
+**Tokens**: `colors`, `colorTokens`, `cssVariables`, `roles`, `fonts`, `googleFontsHref`, `typeScale`, `spacing`, `radius`.
+See *Brand / Colors*, *Typography* and *Spacing and radius*.
+
+```tsx
+import '@groundfloorindustries/logopack/tokens.css'; // every token as a --gfi-* CSS variable, plus .gfi-h1 etc.
+
+<h2 style={typeScale.h2}>Our portfolio</h2>
+<section data-theme="dark" style={{ background: 'var(--gfi-background)', color: 'var(--gfi-text)', padding: spacing.space6 }} />
+```
 
 Pass only `height` or only `width` and the other follows the artwork's proportions. Pass `title=""` when
 the logo is decorative (next to visible company-name text) so screen readers skip it.

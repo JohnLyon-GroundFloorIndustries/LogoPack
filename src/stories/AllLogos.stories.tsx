@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { logoComponents, logoMeta, colors } from '../index';
+import { logoComponents, logoMeta, colors, fonts } from '../index';
 import type { LogoComponentName } from '../index';
 
 const meta = {
@@ -21,8 +21,8 @@ export const Gallery: StoryObj = {
             key={name}
             style={{
               margin: 0, padding: 20, borderRadius: 10, display: 'grid', gap: 12, justifyItems: 'center',
-              background: dark ? colors.charcoal : '#FFFFFF', border: '1px solid #E0DACB',
-              color: dark ? colors.cream : colors.charcoal, fontFamily: 'Montserrat, sans-serif',
+              background: dark ? colors.charcoal : colors.white, border: `1px solid ${colors.line}`,
+              color: dark ? colors.cream : colors.charcoal, fontFamily: fonts.body.family,
             }}
           >
             <Component height={120} style={{ maxWidth: '100%' }} />

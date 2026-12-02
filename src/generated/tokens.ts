@@ -22,22 +22,48 @@ export const colors = {
   goldLight: '#D5B570',
   /** Frames on light backgrounds */
   goldDark: '#B08A39',
+  /** Foundation bars on light backgrounds (inside the logo only) */
+  goldPale: '#E0CA9B',
+  /** Cards and panels on a cream page; paper */
+  white: '#FFFFFF',
+  /** Hairline dividers and card borders on light backgrounds (decorative, not for text) */
+  line: '#E0DACB',
+  /** Secondary text and captions on cream or white */
+  inkMuted: '#555555',
 } as const;
 
 export type BrandColor = keyof typeof colors;
+/** `core` = the six brand colors; `tint` = derived for the logo and dark backgrounds; `neutral` = text, cards and dividers. */
+export type ColorGroup = 'core' | 'tint' | 'neutral';
 
-/** Colors with their CSS variable name and usage note, in palette order. */
-export const colorTokens: ReadonlyArray<{ key: BrandColor; cssVar: string; hex: string; use: string }> = [
-  { key: 'deepTeal', cssVar: '--gfi-deep-teal', hex: '#1F5C5B', use: "Right tower; INDUSTRIES tagline on light backgrounds; primary accent" },
-  { key: 'evergreen', cssVar: '--gfi-evergreen', hex: '#355E4B', use: "Second panel of the low building" },
-  { key: 'mustardGold', cssVar: '--gfi-mustard-gold', hex: '#C89B3C', use: "Left panel; gold edge on the light wordmark" },
-  { key: 'burntOrange', cssVar: '--gfi-burnt-orange', hex: '#B8652A', use: "Small annex block; accent" },
-  { key: 'charcoal', cssVar: '--gfi-charcoal', hex: '#2B2B2B', use: "Wordmark on light backgrounds; dark background" },
-  { key: 'cream', cssVar: '--gfi-cream', hex: '#F4F1E8', use: "Wordmark on dark backgrounds; light background" },
-  { key: 'tealTint', cssVar: '--gfi-teal-tint', hex: '#54817E', use: "Tall tower (deep teal, 25% lighter)" },
-  { key: 'tealOnDark', cssVar: '--gfi-teal-on-dark', hex: '#7F9F9A', use: "INDUSTRIES tagline on dark backgrounds (readable contrast)" },
-  { key: 'goldLight', cssVar: '--gfi-gold-light', hex: '#D5B570', use: "Frames and foundation bars on dark backgrounds" },
-  { key: 'goldDark', cssVar: '--gfi-gold-dark', hex: '#B08A39', use: "Frames on light backgrounds" },
+/**
+ * Colors with their CSS variable name, group and usage note, in palette order.
+ * `contrast` is the WCAG contrast ratio against cream, white and charcoal:
+ * 4.5 or more carries body text, 3 or more carries large text (24px and up) and marks.
+ */
+export const colorTokens: ReadonlyArray<{
+  key: BrandColor;
+  name: string;
+  cssVar: string;
+  hex: string;
+  group: ColorGroup;
+  use: string;
+  contrast: { cream: number; white: number; charcoal: number };
+}> = [
+  { key: 'deepTeal', name: 'deep-teal', cssVar: '--gfi-deep-teal', hex: '#1F5C5B', group: 'core', use: "Right tower; INDUSTRIES tagline on light backgrounds; primary accent", contrast: { cream: 6.79, white: 7.66, charcoal: 1.85 } },
+  { key: 'evergreen', name: 'evergreen', cssVar: '--gfi-evergreen', hex: '#355E4B', group: 'core', use: "Second panel of the low building", contrast: { cream: 6.51, white: 7.36, charcoal: 1.92 } },
+  { key: 'mustardGold', name: 'mustard-gold', cssVar: '--gfi-mustard-gold', hex: '#C89B3C', group: 'core', use: "Left panel; gold edge on the light wordmark", contrast: { cream: 2.26, white: 2.56, charcoal: 5.54 } },
+  { key: 'burntOrange', name: 'burnt-orange', cssVar: '--gfi-burnt-orange', hex: '#B8652A', group: 'core', use: "Small annex block; accent", contrast: { cream: 3.77, white: 4.26, charcoal: 3.33 } },
+  { key: 'charcoal', name: 'charcoal', cssVar: '--gfi-charcoal', hex: '#2B2B2B', group: 'core', use: "Wordmark on light backgrounds; dark background", contrast: { cream: 12.54, white: 14.16, charcoal: 1 } },
+  { key: 'cream', name: 'cream', cssVar: '--gfi-cream', hex: '#F4F1E8', group: 'core', use: "Wordmark on dark backgrounds; light background", contrast: { cream: 1, white: 1.13, charcoal: 12.54 } },
+  { key: 'tealTint', name: 'teal-tint', cssVar: '--gfi-teal-tint', hex: '#54817E', group: 'tint', use: "Tall tower (deep teal, 25% lighter)", contrast: { cream: 3.86, white: 4.36, charcoal: 3.25 } },
+  { key: 'tealOnDark', name: 'teal-on-dark', cssVar: '--gfi-teal-on-dark', hex: '#7F9F9A', group: 'tint', use: "INDUSTRIES tagline on dark backgrounds (readable contrast)", contrast: { cream: 2.54, white: 2.87, charcoal: 4.94 } },
+  { key: 'goldLight', name: 'gold-light', cssVar: '--gfi-gold-light', hex: '#D5B570', group: 'tint', use: "Frames and foundation bars on dark backgrounds", contrast: { cream: 1.74, white: 1.97, charcoal: 7.2 } },
+  { key: 'goldDark', name: 'gold-dark', cssVar: '--gfi-gold-dark', hex: '#B08A39', group: 'tint', use: "Frames on light backgrounds", contrast: { cream: 2.84, white: 3.21, charcoal: 4.41 } },
+  { key: 'goldPale', name: 'gold-pale', cssVar: '--gfi-gold-pale', hex: '#E0CA9B', group: 'tint', use: "Foundation bars on light backgrounds (inside the logo only)", contrast: { cream: 1.42, white: 1.6, charcoal: 8.83 } },
+  { key: 'white', name: 'white', cssVar: '--gfi-white', hex: '#FFFFFF', group: 'neutral', use: "Cards and panels on a cream page; paper", contrast: { cream: 1.13, white: 1, charcoal: 14.16 } },
+  { key: 'line', name: 'line', cssVar: '--gfi-line', hex: '#E0DACB', group: 'neutral', use: "Hairline dividers and card borders on light backgrounds (decorative, not for text)", contrast: { cream: 1.23, white: 1.39, charcoal: 10.15 } },
+  { key: 'inkMuted', name: 'ink-muted', cssVar: '--gfi-ink-muted', hex: '#555555', group: 'neutral', use: "Secondary text and captions on cream or white", contrast: { cream: 6.6, white: 7.46, charcoal: 1.9 } },
 ];
 
 /** The same colors as CSS custom properties, e.g. for a `style` prop or a `:root` rule. */
@@ -52,4 +78,192 @@ export const cssVariables: Record<string, string> = {
   '--gfi-teal-on-dark': '#7F9F9A',
   '--gfi-gold-light': '#D5B570',
   '--gfi-gold-dark': '#B08A39',
+  '--gfi-gold-pale': '#E0CA9B',
+  '--gfi-white': '#FFFFFF',
+  '--gfi-line': '#E0DACB',
+  '--gfi-ink-muted': '#555555',
 };
+
+/** Brand typefaces, from `tokens/brand.json`. Saira Condensed and Montserrat are free on Google Fonts (SIL Open Font License). */
+export const fonts = {
+  /** The GROUND FLOOR wordmark; display lines and headings. */
+  wordmark: {
+    family: "'Saira Condensed', 'Arial Narrow', sans-serif",
+    weight: 700,
+    letterSpacing: '0.02em',
+    textTransform: 'uppercase',
+  },
+  /** The INDUSTRIES tagline; eyebrows, labels and buttons. */
+  tagline: {
+    family: "'Montserrat', 'Helvetica Neue', Arial, sans-serif",
+    weight: 700,
+    letterSpacing: '0.37em',
+    textTransform: 'uppercase',
+  },
+  /** Running text in documents, slides, email and screens. A system font, so nothing needs installing. */
+  body: {
+    family: "Arial, Helvetica, sans-serif",
+    weight: 400,
+  },
+} as const;
+
+/** Stylesheet URL that loads the brand typefaces from Google Fonts. The body face is a system font and needs no loading. */
+export const googleFontsHref =
+  "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Saira+Condensed:wght@700&display=swap";
+
+/** The type scale, from `tokens/brand.json`. Sizes are CSS px (16px = 12pt in print). */
+export const typeScale = {
+  /** One short line per page or slide: covers, heroes, section openers. */
+  display: { fontFamily: "'Saira Condensed', 'Arial Narrow', sans-serif", fontSize: 64, lineHeight: 1, fontWeight: 700, letterSpacing: '0.02em', textTransform: 'uppercase' },
+  /** Page and document titles. */
+  h1: { fontFamily: "'Saira Condensed', 'Arial Narrow', sans-serif", fontSize: 44, lineHeight: 1.08, fontWeight: 700, letterSpacing: '0.02em', textTransform: 'none' },
+  /** Section headings. */
+  h2: { fontFamily: "'Saira Condensed', 'Arial Narrow', sans-serif", fontSize: 32, lineHeight: 1.12, fontWeight: 700, letterSpacing: '0.02em', textTransform: 'none' },
+  /** Sub-headings and card titles. */
+  h3: { fontFamily: "'Saira Condensed', 'Arial Narrow', sans-serif", fontSize: 24, lineHeight: 1.2, fontWeight: 700, letterSpacing: '0.02em', textTransform: 'none' },
+  /** A few words above a heading, set like the INDUSTRIES tagline. */
+  eyebrow: { fontFamily: "'Montserrat', 'Helvetica Neue', Arial, sans-serif", fontSize: 12, lineHeight: 1.3, fontWeight: 700, letterSpacing: '0.37em', textTransform: 'uppercase' },
+  /** Buttons, table headers and short labels. */
+  label: { fontFamily: "'Montserrat', 'Helvetica Neue', Arial, sans-serif", fontSize: 14, lineHeight: 1.3, fontWeight: 700, letterSpacing: '0.02em', textTransform: 'none' },
+  /** Opening paragraph or summary. */
+  lead: { fontFamily: "Arial, Helvetica, sans-serif", fontSize: 18, lineHeight: 1.55, fontWeight: 400, letterSpacing: '0', textTransform: 'none' },
+  /** Running text; 12pt in print. */
+  body: { fontFamily: "Arial, Helvetica, sans-serif", fontSize: 16, lineHeight: 1.5, fontWeight: 400, letterSpacing: '0', textTransform: 'none' },
+  /** Table cells, side notes and dense layouts. */
+  small: { fontFamily: "Arial, Helvetica, sans-serif", fontSize: 14, lineHeight: 1.45, fontWeight: 400, letterSpacing: '0', textTransform: 'none' },
+  /** Captions, footnotes and legal lines; the smallest size, 9pt in print. */
+  caption: { fontFamily: "Arial, Helvetica, sans-serif", fontSize: 12, lineHeight: 1.4, fontWeight: 400, letterSpacing: '0', textTransform: 'none' },
+} as const;
+
+export type TypeStyleName = keyof typeof typeScale;
+
+/** Type styles with their CSS class (from `tokens/tokens.css`) and usage note, largest first. */
+export const typeTokens: ReadonlyArray<{ name: TypeStyleName; className: string; font: keyof typeof fonts; use: string }> = [
+  { name: 'display', className: 'gfi-display', font: 'wordmark', use: "One short line per page or slide: covers, heroes, section openers" },
+  { name: 'h1', className: 'gfi-h1', font: 'wordmark', use: "Page and document titles" },
+  { name: 'h2', className: 'gfi-h2', font: 'wordmark', use: "Section headings" },
+  { name: 'h3', className: 'gfi-h3', font: 'wordmark', use: "Sub-headings and card titles" },
+  { name: 'eyebrow', className: 'gfi-eyebrow', font: 'tagline', use: "A few words above a heading, set like the INDUSTRIES tagline" },
+  { name: 'label', className: 'gfi-label', font: 'tagline', use: "Buttons, table headers and short labels" },
+  { name: 'lead', className: 'gfi-lead', font: 'body', use: "Opening paragraph or summary" },
+  { name: 'body', className: 'gfi-body', font: 'body', use: "Running text; 12pt in print" },
+  { name: 'small', className: 'gfi-small', font: 'body', use: "Table cells, side notes and dense layouts" },
+  { name: 'caption', className: 'gfi-caption', font: 'body', use: "Captions, footnotes and legal lines; the smallest size, 9pt in print" },
+];
+
+/** The spacing scale in px, from `tokens/brand.json`. */
+export const spacing = {
+  /** Between an icon and its label; hairline gaps. */
+  space1: 4,
+  /** Between a label and its value; inside tight groups. */
+  space2: 8,
+  /** Between lines of a list or rows of a table. */
+  space3: 12,
+  /** Card padding; the gap between cards in a grid. */
+  space4: 16,
+  /** Between a heading and its content; roomy card padding. */
+  space5: 24,
+  /** Between sections on a screen; page margin on a phone. */
+  space6: 32,
+  /** Page margin on paper and desktop; between major sections. */
+  space7: 48,
+  /** Around a hero or a cover lock-up. */
+  space8: 64,
+} as const;
+
+export const spacingTokens: ReadonlyArray<{ key: keyof typeof spacing; name: string; cssVar: string; px: number; use: string }> = [
+  { key: 'space1', name: 'space-1', cssVar: '--gfi-space-1', px: 4, use: "Between an icon and its label; hairline gaps" },
+  { key: 'space2', name: 'space-2', cssVar: '--gfi-space-2', px: 8, use: "Between a label and its value; inside tight groups" },
+  { key: 'space3', name: 'space-3', cssVar: '--gfi-space-3', px: 12, use: "Between lines of a list or rows of a table" },
+  { key: 'space4', name: 'space-4', cssVar: '--gfi-space-4', px: 16, use: "Card padding; the gap between cards in a grid" },
+  { key: 'space5', name: 'space-5', cssVar: '--gfi-space-5', px: 24, use: "Between a heading and its content; roomy card padding" },
+  { key: 'space6', name: 'space-6', cssVar: '--gfi-space-6', px: 32, use: "Between sections on a screen; page margin on a phone" },
+  { key: 'space7', name: 'space-7', cssVar: '--gfi-space-7', px: 48, use: "Page margin on paper and desktop; between major sections" },
+  { key: 'space8', name: 'space-8', cssVar: '--gfi-space-8', px: 64, use: "Around a hero or a cover lock-up" },
+];
+
+/** Corner radii in px, from `tokens/brand.json`. */
+export const radius = {
+  /** The logo, color blocks and brand shapes. The mark is square-cornered. */
+  none: 0,
+  /** Buttons, inputs, tags and swatches. */
+  control: 8,
+  /** Cards, figures and panels. */
+  card: 10,
+} as const;
+
+export const radiusTokens: ReadonlyArray<{ key: keyof typeof radius; name: string; cssVar: string; px: number; use: string }> = [
+  { key: 'none', name: 'radius-none', cssVar: '--gfi-radius-none', px: 0, use: "The logo, color blocks and brand shapes. The mark is square-cornered" },
+  { key: 'control', name: 'radius-control', cssVar: '--gfi-radius-control', px: 8, use: "Buttons, inputs, tags and swatches" },
+  { key: 'card', name: 'radius-card', cssVar: '--gfi-radius-card', px: 10, use: "Cards, figures and panels" },
+];
+
+/** What each color does in a layout, for light and dark backgrounds, from `tokens/brand.json`. */
+export const roles = {
+  light: {
+    /** The page. */
+    background: '#F4F1E8',
+    /** Cards and panels on the page. Dark layouts stay flat: the surface is the page color, set apart by a border. */
+    surface: '#FFFFFF',
+    /** Body text and headings. */
+    text: '#2B2B2B',
+    /** Secondary text and captions. */
+    textMuted: '#555555',
+    /** Buttons, key figures and highlights. */
+    accent: '#1F5C5B',
+    /** Text and icons on an accent fill. */
+    onAccent: '#F4F1E8',
+    /** Links in running text. */
+    link: '#1F5C5B',
+    /** Dividers and card edges. */
+    border: '#E0DACB',
+    /** Edges that must be seen: buttons, inputs, focus rings. */
+    borderStrong: '#1F5C5B',
+    /** The short gold rule under a logo or title. */
+    rule: '#C89B3C',
+  },
+  dark: {
+    /** The page. */
+    background: '#2B2B2B',
+    /** Cards and panels on the page. Dark layouts stay flat: the surface is the page color, set apart by a border. */
+    surface: '#2B2B2B',
+    /** Body text and headings. */
+    text: '#F4F1E8',
+    /** Secondary text and captions. */
+    textMuted: '#7F9F9A',
+    /** Buttons, key figures and highlights. */
+    accent: '#D5B570',
+    /** Text and icons on an accent fill. */
+    onAccent: '#2B2B2B',
+    /** Links in running text. */
+    link: '#D5B570',
+    /** Dividers and card edges. */
+    border: '#54817E',
+    /** Edges that must be seen: buttons, inputs, focus rings. */
+    borderStrong: '#D5B570',
+    /** The short gold rule under a logo or title. */
+    rule: '#D5B570',
+  },
+} as const;
+
+export type ColorRole = keyof typeof roles.light;
+
+export const roleTokens: ReadonlyArray<{
+  key: ColorRole;
+  role: string;
+  cssVar: string;
+  note: string;
+  light: { color: string; hex: string };
+  dark: { color: string; hex: string };
+}> = [
+  { key: 'background', role: 'background', cssVar: '--gfi-background', note: "The page", light: { color: 'cream', hex: '#F4F1E8' }, dark: { color: 'charcoal', hex: '#2B2B2B' } },
+  { key: 'surface', role: 'surface', cssVar: '--gfi-surface', note: "Cards and panels on the page. Dark layouts stay flat: the surface is the page color, set apart by a border", light: { color: 'white', hex: '#FFFFFF' }, dark: { color: 'charcoal', hex: '#2B2B2B' } },
+  { key: 'text', role: 'text', cssVar: '--gfi-text', note: "Body text and headings", light: { color: 'charcoal', hex: '#2B2B2B' }, dark: { color: 'cream', hex: '#F4F1E8' } },
+  { key: 'textMuted', role: 'text-muted', cssVar: '--gfi-text-muted', note: "Secondary text and captions", light: { color: 'ink-muted', hex: '#555555' }, dark: { color: 'teal-on-dark', hex: '#7F9F9A' } },
+  { key: 'accent', role: 'accent', cssVar: '--gfi-accent', note: "Buttons, key figures and highlights", light: { color: 'deep-teal', hex: '#1F5C5B' }, dark: { color: 'gold-light', hex: '#D5B570' } },
+  { key: 'onAccent', role: 'on-accent', cssVar: '--gfi-on-accent', note: "Text and icons on an accent fill", light: { color: 'cream', hex: '#F4F1E8' }, dark: { color: 'charcoal', hex: '#2B2B2B' } },
+  { key: 'link', role: 'link', cssVar: '--gfi-link', note: "Links in running text", light: { color: 'deep-teal', hex: '#1F5C5B' }, dark: { color: 'gold-light', hex: '#D5B570' } },
+  { key: 'border', role: 'border', cssVar: '--gfi-border', note: "Dividers and card edges", light: { color: 'line', hex: '#E0DACB' }, dark: { color: 'teal-tint', hex: '#54817E' } },
+  { key: 'borderStrong', role: 'border-strong', cssVar: '--gfi-border-strong', note: "Edges that must be seen: buttons, inputs, focus rings", light: { color: 'deep-teal', hex: '#1F5C5B' }, dark: { color: 'gold-light', hex: '#D5B570' } },
+  { key: 'rule', role: 'rule', cssVar: '--gfi-rule', note: "The short gold rule under a logo or title", light: { color: 'mustard-gold', hex: '#C89B3C' }, dark: { color: 'gold-light', hex: '#D5B570' } },
+];

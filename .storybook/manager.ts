@@ -15,6 +15,6 @@ addons.setConfig({
     appBorderColor: '#E0DACB',
     textColor: '#2B2B2B',
     barSelectedColor: '#1F5C5B',
-    fontBase: "'Montserrat', 'Helvetica Neue', Arial, sans-serif",
+    fontBase: 'Arial, Helvetica, sans-serif',
   }),
 });

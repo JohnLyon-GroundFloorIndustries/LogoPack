@@ -1,5 +1,5 @@
 import type { Preview } from '@storybook/react-vite';
-import '../colors/palette.css';
+import '../tokens/tokens.css';
 
 const preview: Preview = {
   parameters: {
@@ -12,7 +12,7 @@ const preview: Preview = {
         charcoal: { name: 'Charcoal (dark)', value: '#2B2B2B' },
       },
     },
-    options: { storySort: { order: ['Introduction', 'Brand', ['Logo', 'LogoIcon', 'All logos', 'Colors', 'Typography']] } },
+    options: { storySort: { order: ['Introduction', 'Brand', ['Logo', 'LogoIcon', 'All logos', 'Colors', 'Typography', 'Spacing and radius']] } },
   },
   initialGlobals: { backgrounds: { value: 'cream' } },
   tags: ['autodocs'],
